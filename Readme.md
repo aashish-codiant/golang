@@ -1,110 +1,157 @@
 # Go Learning Examples
 
-A small collection of Go examples covering basic language features, data structures,
-structs, methods, pointers, and bank account operations.
+A collection of beginner-friendly Go examples for practicing slices, maps,
+structs, methods, pointers, and bank-account operations.
 
-## Prerequisites
+## Requirements
 
 - Go 1.23 or later
-- A terminal with the Go toolchain available in `PATH`
+- Windows PowerShell or another terminal with `go` available in `PATH`
 
-Verify the installation:
+Check the installed Go version:
 
 ```powershell
 go version
+```
+
+## Getting Started
+
+Clone or download the repository, open a terminal in the repository directory,
+and run an example using the file name as described below.
+
+```powershell
+git clone <repository-url>
+cd golang
 ```
 
 ## Project Structure
 
 | File | Description |
 | --- | --- |
-| `main.go` | Demonstrates maps, structs, slices, and product methods. |
-| `bank.go` | Demonstrates a bank account struct, pointers, deposit, and withdrawal operations. |
-| `interfaces.go` | Reserved for interface examples. |
-| `go.mod` | Go module definition (`module pggs`). |
+| [`main.go`](main.go) | Runs a product example covering structs, slices, and value-receiver methods. |
+| [`bank.go`](bank.go) | Demonstrates `BankAccount` operations using pointer-receiver methods. |
+| [`interfaces.go`](interfaces.go) | Placeholder file for future interface examples. |
+| [`go.mod`](go.mod) | Defines the module as `pggs` and the Go language version. |
 
 ## Running the Examples
 
-The repository currently contains two separate `main` functions, so run one example
-file at a time. Do not use `go run .` unless duplicate `main` functions are resolved
-first.
-
-Run the product example:
+This repository has one `main` function in `main.go` and another in `bank.go`.
+Run only one file at a time:
 
 ```powershell
+# Product, struct, and slice example
 go run main.go
-```
 
-Run the bank account example:
-
-```powershell
+# Bank account and pointer example
 go run bank.go
 ```
 
-## Concepts Covered
+> Do not use `go run .` until the two `main` functions are moved into separate
+> packages or combined into a single entry point.
 
-### Slices
+## Product Example
 
-The examples include:
+`main.go` demonstrates:
 
-- Creating slices
-- Using `append`
-- Reading length and capacity
-- Copying slices independently
-- Updating slice elements
+- Defining a `Product` struct with scalar fields and a category slice
+- Creating struct values
+- Reading and updating struct fields
+- Appending a value to a slice
+- Creating pointer-free, value-receiver methods
+- Displaying product details
+
+The `Product` type contains:
+
+- `Id`
+- `Name`
+- `Price`
+- `InStock`
+- `Categories`
+
+`Display` prints the product name, price, and stock status. `UpdatePrice`
+currently uses a value receiver, so its price change is not retained by the
+original `Product` value. Use a pointer receiver when price changes must update
+the caller's object.
+
+Example output:
+
+```text
+Product Details:  {101 Laptop 1500 true [Electronics Computers]}
+Product Details:  {102 Mobile 3500 false [Electronics Mobile Devices]}
+Product: Laptop
+Price: 2000
+In Stock: true
+Updated Product Details:  {101 Laptop 2000 true [Electronics Computers]}
+```
+
+## Bank Account Example
+
+[`bank.go`](bank.go) demonstrates a `BankAccount` struct and pointer receiver methods.
+Pointer receivers allow `Deposit` and `Withdraw` to modify the original account.
+
+Supported behavior:
+
+- `Deposit` adds a positive amount to the balance.
+- `Withdraw` subtracts a valid amount from the balance.
+- Zero or negative amounts print `Invalid amount`.
+- An amount greater than the balance prints `Insufficient funds`.
+
+Example:
+
+```go
+account := BankAccount{
+    AccountHolder: "John Doe",
+    Balance:       5000.00,
+}
+
+account.Deposit(2000)
+account.Withdraw(1500)
+```
+
+## Learning Topics
 
 ### Maps
 
-The map example shows:
+`main.go` includes commented examples for:
 
-- Creating a map
-- Reading values by key
-- Handling missing keys
-- Using the comma-ok lookup pattern
+- Creating an integer-to-string map
+- Reading a missing key
+- Checking whether a lookup succeeded with the comma-ok pattern
+- Detecting a nil map
+
+### Slices
+
+The source comments show how to:
+
+- Declare and initialize slices
+- Append elements
+- Read length and capacity
+- Copy slices independently
+- Modify copied elements
 
 ### Structs and Methods
 
-The `Employee` and `Product` structs demonstrate field initialization and updates.
-Product methods show how to display product information and update a price.
-
-### Pointers and Bank Operations
-
-The `BankAccount` type uses pointer receiver methods so `Deposit` and `Withdraw`
-can update the original account:
-
-- Deposits increase the balance.
-- Withdrawals decrease the balance.
-- Negative or zero withdrawal amounts are rejected.
-- Withdrawals larger than the balance are rejected as insufficient funds.
-
-## Example Output
-
-Running `bank.go` produces output similar to:
-
-```text
-Account Holder: John Doe
-Balance: 5000
-Balance after deposit: 7000
-Balance after withdrawal: 5500
-Current balance after -1000 withdraw: 5500
-Insufficient funds
-Current balance after 6000 withdraw: 5500
-Invalid amount
-```
-
-Exact formatting may vary based on the Go toolchain and the example code selected.
+The examples demonstrate struct initialization, field updates, and both display
+and mutation behavior in Go methods.
 
 ## Development
 
-Format source files:
+Format all Go source files:
 
 ```powershell
 gofmt -w *.go
 ```
 
-Run a specific file:
+Check for compile issues in a specific example:
 
 ```powershell
-go run bank.go
 go run main.go
+go run bank.go
+```
+
+Run Go's static checks:
+
+```powershell
+go vet main.go
+go vet bank.go
 ```
